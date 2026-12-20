@@ -34,11 +34,9 @@ jobs:
           node-version: ${{ matrix.node-version }}
           cache: npm
 
-      # `--include=optional` pulls in the LangGraph + Postgres-checkpointer deps
-      # so `tsc` type-checks the conductor-langgraph path too. Using `npm install`
-      # (not `npm ci`) because `npm ci` skips optional deps unreliably across the
-      # node-version + npm-version matrix.
-      - run: npm install --include=optional --no-audit --no-fund
+      # LangGraph, its Postgres checkpointer and pg are dev dependencies here.
+      # Keep optional packages for the integration checks on both Node versions.
+      - run: npm ci --include=optional --no-audit --no-fund
 
       - name: Lint + format check (Biome)
         run: npm run check
@@ -58,7 +56,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm install --include=optional --no-audit --no-fund
+      - run: npm ci --include=optional --no-audit --no-fund
       # Fail only on high/critical advisories — Dependabot's grouped PRs handle
       # the routine patch/minor churn.
       - name: npm audit (high+), mit Wiederholung bei Registry-Ausfall

@@ -27,7 +27,7 @@ jobs:
           registry-url: https://registry.npmjs.org
           cache: npm
 
-      - run: npm install --include=optional --no-audit --no-fund
+      - run: npm ci --include=optional --no-audit --no-fund
 
       # Gate the release on a green tree. `prepublishOnly` re-runs build + test
       # on `npm publish` too, but running it here makes a failure obvious.
